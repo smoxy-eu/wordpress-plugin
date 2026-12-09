@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [2.1.3] - 2026-12-09
+
+Marks the plugin as tested with WordPress 7.2 and extends CI to PHP 8.6. No code changes — upgrading is a drop-in replacement and needs no action on a site.
+
 ### Compatibility
 
 - Verified against **WordPress 7.2**; `Tested up to` raised from 7.1 to 7.2 in the plugin header and `readme.txt`, so the update details a site shows no longer warn that the plugin is untested with its WordPress version. No code changes were needed: on `main`, the PHPUnit suite and the activate/exercise/uninstall smoke run (which fails on any `PHP Deprecated` line in `debug.log`) resolved WordPress 7.2 on every `WP latest` row (PHP 8.0 through 8.6) and passed, and the suite also passed locally against 7.2 on PHP 8.3. `Requires at least` stays at 6.0, still covered by the `PHP 8.0 / WP 6.0` rows. No action is needed on a site.
@@ -130,7 +134,8 @@ Initial public release. Connects WordPress to the [smoxy](https://www.smoxy.eu) 
 - GitHub Actions workflows: `lint`, `phpunit`, `plugin-check`, `smoke`, and `release` (builds zip + tar.gz on `v*` tag push and publishes a GitHub Release).
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.2...HEAD
+[Unreleased]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.3...HEAD
+[2.1.3]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.0.0...v2.1.0
