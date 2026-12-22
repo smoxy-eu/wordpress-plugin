@@ -23,7 +23,7 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release
@@ -75,6 +75,8 @@ jobs:
     needs: resolve
     if: needs.resolve.outputs.publish == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # creates the tag and the GitHub Release
     steps:
       - uses: actions/checkout@v7
         with:
