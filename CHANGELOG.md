@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## [Unreleased]
 
+### Fixed
+
+- Deleting the plugin now removes everything it stored. On a multisite network, WordPress runs the uninstaller once for the whole network, and it only cleaned the site it ran on: the other sites kept their `smoxy_settings` option, including the API token and the zone's BAN secret, in the database. Every site of the network is now cleaned, including leftover purge notices and the update checker's cron event. On every installation, the bundled update checker's `external_updates-smoxy` option is now removed as well. Nothing changes while the plugin is installed. If you deleted an earlier version from a multisite network, the leftover `smoxy_settings` options can be removed with `wp option delete smoxy_settings --url=<site>`.
+
 ## [2.1.3] - 2026-12-09
 
 Marks the plugin as tested with WordPress 7.2 and extends CI to PHP 8.6. No code changes — upgrading is a drop-in replacement and needs no action on a site.
