@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/
 
 ## [Unreleased]
 
+## [2.1.4] - 2026-12-28
+
+Deleting the plugin now removes everything it stored, on every site of a multisite network. No breaking changes — upgrading is a drop-in replacement and needs no action on a site.
+
 ### Fixed
 
 - Deleting the plugin now removes everything it stored. On a multisite network, WordPress runs the uninstaller once for the whole network, and it only cleaned the site it ran on: the other sites kept their `smoxy_settings` option, including the API token and the zone's BAN secret, in the database. Every site of the network is now cleaned, including leftover purge notices and the update checker's cron event. On every installation, the bundled update checker's `external_updates-smoxy` option is now removed as well. Nothing changes while the plugin is installed. If you deleted an earlier version from a multisite network, the leftover `smoxy_settings` options can be removed with `wp option delete smoxy_settings --url=<site>`.
@@ -138,7 +142,8 @@ Initial public release. Connects WordPress to the [smoxy](https://www.smoxy.eu) 
 - GitHub Actions workflows: `lint`, `phpunit`, `plugin-check`, `smoke`, and `release` (builds zip + tar.gz on `v*` tag push and publishes a GitHub Release).
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.3...HEAD
+[Unreleased]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.4...HEAD
+[2.1.4]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.3...v2.1.4
 [2.1.3]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.1...v2.1.2
 [2.1.1]: https://github.com/smoxy-eu/wordpress-plugin/compare/v2.1.0...v2.1.1
