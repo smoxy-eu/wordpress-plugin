@@ -25,7 +25,7 @@ jobs:
       matrix:
         include:
           # Lowest row is the floor the plugin declares (Requires PHP: 8.0).
-          # PHP 8.0/8.1 are EOL upstream but still run ~15% of WordPress
+          # PHP 8.0/8.1/8.2 are EOL upstream but still run ~33% of WordPress
           # installs, and `Requires PHP` gates updates — so they stay tested.
           - { php: '8.0', wp: 'latest' }
           - { php: '8.1', wp: 'latest' }
